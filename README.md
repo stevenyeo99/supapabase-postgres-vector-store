@@ -18,7 +18,7 @@ CREATE TABLE email_sections (
 id SERIAL PRIMARY KEY, -- Unique ID for each section
 email_id INT NOT NULL REFERENCES emails(id) ON DELETE CASCADE, -- Reference to parent email
 section_content TEXT NOT NULL, -- Content of the section (chunk)
-embedding VECTOR(1536), -- Embedding of the section
+embedding VECTOR(768), -- Embedding of the section
 section_order INT, -- Order of the section in the original email
 created_at TIMESTAMPTZ DEFAULT NOW() -- Timestamp for the section
 );
@@ -32,7 +32,7 @@ ON email_sections USING hnsw (embedding vector_cosine_ops);
 -- using a vector embedding and allows filtering by the sender or recipient email address.
 
 create or replace function match_filtered_email_sections(
-query_embedding vector(1536), -- Input: The embedding vector generated from the user's question (1536 dimensions for ADA-002).
+query_embedding vector(768), -- Input: The embedding vector generated from the user's question (768 dimensions for nomic-embed-text).
 match_threshold float, -- Input: Minimum similarity threshold (only sections with similarity above this will be returned).
 match_count int, -- Input: Maximum number of results to return.
 email_address text -- Input: The email address used to filter by sender or recipient.
@@ -84,3 +84,4 @@ FROM pg_proc p
 JOIN pg_namespace n ON p.pronamespace = n.oid
 WHERE proname = 'match_filtered_email_sections';
 $$
+# supapabase-postgres-vector-store
