@@ -85,3 +85,4 @@ JOIN pg_namespace n ON p.pronamespace = n.oid
 WHERE proname = 'match_filtered_email_sections';
 $$
 # supapabase-postgres-vector-store
+# supapabase-postgres-vector-store
